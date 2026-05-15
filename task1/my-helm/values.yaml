@@ -1,0 +1,22 @@
+# Default values for my-helm.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# This will set the replicaset count more information can be found here: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
+appname: helm-app
+replicas: 1
+
+container:
+  name: mtool
+  image: wbitt/network-multitool
+  port: 80
+  env:
+    - name: "HTTP_PORT"
+      value: "8080"
+    - name: "FIRST_NAME"
+      value: "Vaily"
+    - name: "LAST_NAME"
+      value: "Pupkin"
+svc:
+  port: 10080
+  targetPort: 8080
