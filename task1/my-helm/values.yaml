@@ -7,8 +7,9 @@ appname: helm-app
 replicas: 1
 
 container:
-  name: mtool
+  name: multitool
   image: wbitt/network-multitool
+  imageversion: minimal
   port: 80
   env:
     - name: "HTTP_PORT"

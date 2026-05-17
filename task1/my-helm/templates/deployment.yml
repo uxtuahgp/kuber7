@@ -16,11 +16,11 @@ spec:
     spec:
       containers:
         - name: {{ .Values.container.name }}
-          image: {{ .Values.container.image }}
+          image: {{ .Values.container.image }}:{{ .Values.container.imageversion }}
           ports:
             - containerPort: {{ .Values.container.port }}
           env:
           {{- range .Values.container.env }}
-            - name:  {{ .name }}
-              value: {{ .value }}
+            - name:  "{{ .name }}"
+              value: "{{ .value }}"
           {{- end }}
